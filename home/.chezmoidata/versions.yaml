@@ -12,7 +12,7 @@ versions:
   betterleaks: v1.10.1       # renovate: datasource=github-releases depName=betterleaks/betterleaks
   trufflehog: v3.95.6      # renovate: datasource=github-releases depName=trufflesecurity/trufflehog
   eza: v0.23.5              # renovate: datasource=github-releases depName=eza-community/eza
-  bat: v0.26.1              # renovate: datasource=github-releases depName=sharkdp/bat
+  bat: v0.27.0              # renovate: datasource=github-releases depName=sharkdp/bat
   dasel: v3.11.2             # renovate: datasource=github-releases depName=TomWright/dasel
   mise: v2026.11.14           # renovate: datasource=github-releases depName=jdx/mise
   usage: v7.4.0             # renovate: datasource=github-releases depName=jdx/usage
