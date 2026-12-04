@@ -102,5 +102,5 @@ data:
 {{- end }}
 {{- if $is_wsl }}
   wsl:
-    win_username: {{ output "bash" "-c" "set -o pipefail && cmd.exe /C echo %USERNAME% 2>/dev/null | tr -d '\r\n'" }}
+    win_username: {{ includeTemplate "wsl_win_env" "USERNAME" }}
 {{- end }}

@@ -1,0 +1,1 @@
+{{- output "bash" "-c" (printf "/mnt/c/Windows/System32/cmd.exe /C \"if defined %s echo %%%s%%\" 2>/dev/null" . . ) | trim -}}

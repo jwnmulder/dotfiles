@@ -12,21 +12,14 @@ if ! command -v socat &> /dev/null; then
 fi
 
 {{- /*  get config_basepath by running gpgconf.exe in a windows process */ -}}
-{{- $win_gpg_config_basepath := output "bash" "-c" "set -o pipefail && gpgconf.exe --list-dirs socketdir | tr -d '\r\n'" }}
+{{- $win_gpgconf_bin := includeTemplate "wsl_win_gpgconf_bin" . }}
+{{- $win_gpg_config_basepath := output $win_gpgconf_bin "--list-dirs" "socketdir" | trim }}
 
 # Needs to be /mnt/c/ for performance reasons, see https://github.com/BlackReloaded/wsl2-ssh-pageant/issues/24
 wsl2_ssh_pageant_bin="/mnt/c/Users/{{ .wsl.win_username }}/.local/bin/wsl2-ssh-pageant.exe"
 
-# escape characters so that C:\Users\${USER}\AppData\Roaming\gnupg becomes C\:/Users/${USER}/AppData/Roaming/gnupg
+# escape characters so that C:\Users\${USER}\AppData\Local\gnupg becomes C\:/Users/${USER}/AppData/Local/gnupg
 win_gpg_config_basepath="{{ $win_gpg_config_basepath | replace "\\" "/" | replace ":" "\\:" }}"
-
-# In case win_gpg_config_basepath could not be determined during chezmoi applying the template
-if test -z "$win_gpg_config_basepath"; then
-  win_gpg_config_basepath=$(gpgconf.exe --list-dirs socketdir | tr -d '\r\n')
-
-  win_gpg_config_basepath=${win_gpg_config_basepath//\\/\/}
-  win_gpg_config_basepath=${win_gpg_config_basepath/:/\\\:}
-fi
 
 # GPG socket (socat / wsl2-ssh-pageant.exe)
 export GPG_AGENT_SOCK="${GPG_AGENT_SOCK:-$(gpgconf --list-dir agent-socket)}"

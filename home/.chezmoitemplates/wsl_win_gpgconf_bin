@@ -1,0 +1,10 @@
+{{- $gpgconf := findExecutable "gpgconf.exe" (list
+    "/mnt/c/Program Files/GnuPG/bin"
+    "/mnt/c/Program Files (x86)/GnuPG/bin"
+) -}}
+
+{{- if not $gpgconf -}}
+    {{- fail "Could not find Windows gpgconf.exe" -}}
+{{- end -}}
+
+{{- $gpgconf -}}
