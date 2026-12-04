@@ -9,7 +9,7 @@ export SSH_AUTH_SOCK="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/pipeferry/ssh-agent
 # there is no guarantee that ssh is able to use gpg-agent for authentication.
 # To fix this you may start gpg-agent if needed using this simple command: gpg-connect-agent /bye
 {{- $win_gpgconf_bin := includeTemplate "wsl_win_gpgconf_bin" . }}
-{{- $win_gpg_socketdir_wsl := output "wslpath" "-u" (output $win_gpgconf_bin "--list-dirs" "socketdir" | trim) }}
+{{- $win_gpg_socketdir_wsl := output "wslpath" "-u" (output $win_gpgconf_bin "--list-dirs" "socketdir") | trim }}
 # The Windows gpg-agent removes its socket files on exit, so a missing file means it is not running.
 
 marker="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/windows-gpg-agent-started"
