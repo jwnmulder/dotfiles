@@ -16,7 +16,7 @@ versions:
   dasel: v3.11.2             # renovate: datasource=github-releases depName=TomWright/dasel
   mise: v2026.11.14           # renovate: datasource=github-releases depName=jdx/mise
   usage: v7.4.0             # renovate: datasource=github-releases depName=jdx/usage
-  fnox: v1.50.0             # renovate: datasource=github-releases depName=jdx/fnox
+  fnox: v1.51.0             # renovate: datasource=github-releases depName=jdx/fnox
   multi_gitter: v0.64.0     # renovate: datasource=github-releases depName=lindell/multi-gitter
   gopass: v1.17.5           # renovate: datasource=github-releases depName=gopasspw/gopass
   bitwarden_cli: v2026.11.1  # renovate: datasource=github-releases depName=bitwarden/clients extractVersion=^cli-(?<version>v.*)$
