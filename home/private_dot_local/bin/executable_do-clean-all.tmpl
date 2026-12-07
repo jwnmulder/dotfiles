@@ -1,0 +1,69 @@
+{{- if eq .chezmoi.os "linux" -}}
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+# Temporary files older than this many days will be removed.
+TEMP_FILE_MAX_AGE=7  # this broke wsl2 PATH interoperability
+
+# Additional directories to clean (not managed by systemd).
+USE_TEMP_DIRS=(
+  "${HOME}/.cache"
+)
+
+SYSTEM_TEMP_DIRS=(
+  "/tmp"
+)
+
+# apt-get
+if command -v apt-get > /dev/null 2>&1; then
+  echo "# apt-get - Cleaning package cache"
+
+  sudo apt-get clean
+
+  echo "# apt-get - Done cleaning package cache"
+fi
+
+# Docker
+if command -v docker > /dev/null 2>&1; then
+  echo "# docker - Pruning unused resources"
+
+  docker system prune -a -f
+
+  echo "# docker - Done pruning unused resources"
+fi
+
+# systemd temporary files
+if command -v systemd-tmpfiles > /dev/null 2>&1; then
+  echo "# systemd-tmpfiles - Cleaning system temporary files"
+
+  sudo systemd-tmpfiles --clean
+
+  echo "# systemd-tmpfiles - Done cleaning system temporary files"
+fi
+
+# # User temporary files
+# echo "# temp - Cleaning user temp files older than ${TEMP_FILE_MAX_AGE} days"
+# for dir in "${USER_TEMP_DIRS[@]}"; do
+#   if [[ -d "$dir" ]]; then
+#     echo "# temp - Cleaning $dir"
+
+#     find "$dir" -type f -mtime "+${TEMP_FILE_MAX_AGE}" -delete
+#   fi
+# done
+# echo "# temp - Done cleaning user temp files"
+
+# # System temporary files
+# echo "# temp - Cleaning system temp files older than ${TEMP_FILE_MAX_AGE} days"
+# for dir in "${SYSTEM_TEMP_DIRS[@]}"; do
+#   if [[ -d "$dir" ]]; then
+#     echo "# temp - Cleaning $dir"
+
+#     find "$dir" -type f -mtime "+${TEMP_FILE_MAX_AGE}" -delete
+#   fi
+# done
+# echo "# temp - Done cleaning system temp files"
+
+echo "do-clean-all - All done"
+
+{{ end }}
