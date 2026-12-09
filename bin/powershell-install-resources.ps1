@@ -17,7 +17,7 @@ if ($IsWindows) {
     # Separate module directories for Windows PowerShell 5.1 and PowerShell 7.
     $userModulePath = Join-Path $XdgDataHome "powershell\$PSMajorVersion\Modules"
 } else {
-    $userModulePath = Join-Path $$XdgDataHome "powershell\Modules"
+    $userModulePath = Join-Path $XdgDataHome "powershell\Modules"
 }
 
 # Create local module directory.
