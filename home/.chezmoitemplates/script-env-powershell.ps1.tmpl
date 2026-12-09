@@ -1,9 +1,6 @@
 # IsWindows does not exist on PowerShell Desktop 5.1
 if (-not (Get-Variable -Name IsWindows -ErrorAction SilentlyContinue)) {
-    [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
-        'PSAvoidAssignmentToAutomaticVariable', '',
-        Justification = 'Provide IsWindows compatibility with Windows PowerShell 5.1'
-    )]
+    [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSAvoidAssignmentToAutomaticVariable', '', Justification = 'Provide IsWindows compatibility with Windows PowerShell 5.1')]
     $IsWindows = $PSVersionTable.PSEdition -eq 'Desktop'
 }
 
@@ -11,6 +8,24 @@ if (-not $IsWindows) {
     Write-Error "This script requires Windows"
     exit 1
 }
+
+$XdgDataHome = if ($env:XDG_DATA_HOME) { $env:XDG_DATA_HOME } else { [IO.Path]::Combine($HOME, '.local', 'share') }
+
+# Prefer local module paths; drop OneDrive Documents redirection (slow completion)
+$PSMajorVersion = $PSVersionTable.PSVersion.Major
+$ModuleHome = [IO.Path]::Combine($XdgDataHome, "powershell", "Modules")
+$ModuleMajorHome = [IO.Path]::Combine($XdgDataHome, "powershell", $PSMajorVersion, "Modules")
+
+$env:PSModulePath = @(
+  $ModuleMajorHome,
+  $ModuleHome,
+  ($env:PSModulePath -split [IO.Path]::PathSeparator |
+    Where-Object {
+      $_ -and
+      ($_ -ne $ModuleHome) -and
+      ($_ -notmatch '(?i)OneDrive.*Documents.*PowerShell.*Modules')
+    })
+) -join [IO.Path]::PathSeparator
 
 # WinGet symlinks for portable applications
 if ($env:Path -notlike "*\Microsoft\WinGet\Links*") {

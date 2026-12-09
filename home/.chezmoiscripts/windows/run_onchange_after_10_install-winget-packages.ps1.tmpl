@@ -12,7 +12,7 @@ $failedPackages = @()
 $lastFailedExitCode = 0
 
 {{ range $winget_packages -}}
-    Write-Host Installing winget package '{{ .id }}'
+    Write-Output "Installing winget package '{{ .id }}'"
     winget install `
       --scope user --exact --source {{ get . "source" | default "winget" }} --id {{ .id }} `
       --accept-source-agreements `
@@ -29,6 +29,6 @@ $lastFailedExitCode = 0
 
 if ($failedPackages.Length -gt 0) {
   $failedPackagesStr = $failedPackages -join ', '
-  Write-Host "Failed to install the following packages: $failedPackagesStr"
+  Write-Error "Failed to install the following packages: $failedPackagesStr"
   exit $lastFailedExitCode
 }

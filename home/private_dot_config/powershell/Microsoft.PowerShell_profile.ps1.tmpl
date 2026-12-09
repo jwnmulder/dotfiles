@@ -2,10 +2,14 @@
 $XdgConfigHome = if ($env:XDG_CONFIG_HOME) { $env:XDG_CONFIG_HOME } else { [IO.Path]::Combine($HOME, ".config") }
 $XdgDataHome = if ($env:XDG_DATA_HOME) { $env:XDG_DATA_HOME } else { [IO.Path]::Combine($HOME, '.local', 'share') }
 
+
 # Prefer local module path; drop OneDrive Documents redirection (slow completion)
+$PSMajorVersion = $PSVersionTable.PSVersion.Major
 $ModuleHome = [IO.Path]::Combine($XdgDataHome, "powershell", "Modules")
+$ModuleMajorHome = [IO.Path]::Combine($XdgDataHome, "powershell", $PSMajorVersion, "Modules")
 $env:PSModulePath = @(
-  $ModuleHome
+  $ModuleMajorHome,
+  $ModuleHome,
   ($env:PSModulePath -split [IO.Path]::PathSeparator |
     Where-Object {
       $_ -and
@@ -35,7 +39,7 @@ function Test-IsInteractive {
 # $IsPwsh = $PSVersionTable.PSEdition -eq 'Core'
 $IsInteractive = Test-IsInteractive
 if (-not $IsInteractive) {
-    Write-Host "done"
+    Write-Output "done"
     return
 }
 

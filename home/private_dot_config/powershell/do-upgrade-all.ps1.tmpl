@@ -13,17 +13,17 @@ if (Get-Command winget -ErrorAction SilentlyContinue) {
     $cmdMachine = "gsudo winget upgrade --all --silent --accept-package-agreements --accept-source-agreements"
 
     if (-not $isAdmin) {
-        Write-Host "# winget[user] - Running $cmdUser"
+        Write-Output "# winget[user] - Running $cmdUser"
         Invoke-Expression $cmdUser
-        Write-Host "# winget[user] - Done running $cmdUser" -ForegroundColor Green
+        Write-Output "# winget[user] - Done running $cmdUser" -ForegroundColor Green
     } else {
-        Write-Host "# winget[user] - Skipping $cmdUser as we are running as Administrator" -ForegroundColor Cyan
+        Write-Output "# winget[user] - Skipping $cmdUser as we are running as Administrator" -ForegroundColor Cyan
     }
 
     if (Get-Command gsudo -ErrorAction SilentlyContinue) {
-        Write-Host "# winget[machine] - Running $cmdMachine"
+        Write-Output "# winget[machine] - Running $cmdMachine"
         Invoke-Expression $cmdMachine
-        Write-Host "# winget[machine] - Done running $cmdMachine" -ForegroundColor Green
+        Write-Output "# winget[machine] - Done running $cmdMachine" -ForegroundColor Green
     }
 }
 #endregion
@@ -34,14 +34,14 @@ if (Get-Command scoop -ErrorAction SilentlyContinue) {
     $cmd = "scoop update --all"
 
     if ($isAdmin) {
-        Write-Host "# scoop - Skipping $cmd as we are running as Administrator" -ForegroundColor Cyan
+        Write-Output "# scoop - Skipping $cmd as we are running as Administrator" -ForegroundColor Cyan
     } else {
-        Write-Host "# scoop - Ensure correct permissions $cmd"
+        Write-Output "# scoop - Ensure correct permissions $cmd"
         takeown /f $env:USERPROFILE\scoop\buckets /r >$null
 
-        Write-Host "# scoop - Running $cmd"
+        Write-Output "# scoop - Running $cmd"
         Invoke-Expression $cmd
-        Write-Host "# scoop - Done running $cmd" -ForegroundColor Green
+        Write-Output "# scoop - Done running $cmd" -ForegroundColor Green
     }
 }
 #endregion
@@ -51,11 +51,11 @@ if (Get-Command mise.exe -ErrorAction SilentlyContinue) {
     $cmd = "mise upgrade"
 
     if ($isAdmin) {
-        Write-Host "# mise - Skipping $cmd as we are running as Administrator" -ForegroundColor Cyan
+        Write-Output "# mise - Skipping $cmd as we are running as Administrator" -ForegroundColor Cyan
     } else {
-        Write-Host "# mise - Running $cmd"
+        Write-Output "# mise - Running $cmd"
         Invoke-Expression $cmd
-        Write-Host "# mise - Done running $cmd" -ForegroundColor Green
+        Write-Output "# mise - Done running $cmd" -ForegroundColor Green
     }
 }
 #endregion
@@ -66,11 +66,11 @@ if (Get-Command kubectl-krew -ErrorAction SilentlyContinue) {
     $cmd = "kubectl-krew upgrade"
 
     if ($isAdmin) {
-        Write-Host "# kubectl-krew - Skipping $cmd as we are running as Administrator" -ForegroundColor Cyan
+        Write-Output "# kubectl-krew - Skipping $cmd as we are running as Administrator" -ForegroundColor Cyan
     } else {
-        Write-Host "# kubectl-krew - Running $cmd"
+        Write-Output "# kubectl-krew - Running $cmd"
         Invoke-Expression $cmd
-        Write-Host "# kubectl-krew - Done running $cmd" -ForegroundColor Green
+        Write-Output "# kubectl-krew - Done running $cmd" -ForegroundColor Green
     }
 }
 #endregion
@@ -79,26 +79,26 @@ if (Get-Command kubectl-krew -ErrorAction SilentlyContinue) {
 if (Get-Command uv.exe -ErrorAction SilentlyContinue) {
     $uv_tool_cmd = "uv tool upgrade --all"
     if ($isAdmin) {
-        Write-Host "# uvx - Skipping $uv_tool_cmd as we are running as Administrator" -ForegroundColor Cyan
+        Write-Output "# uvx - Skipping $uv_tool_cmd as we are running as Administrator" -ForegroundColor Cyan
     } else {
-        Write-Host "# uvx - Running $uv_tool_cmd"
+        Write-Output "# uvx - Running $uv_tool_cmd"
         Invoke-Expression $cmd
-        Write-Host "# uvx - Done running $uv_tool_cmd" -ForegroundColor Green
+        Write-Output "# uvx - Done running $uv_tool_cmd" -ForegroundColor Green
     }
 
     $uv_python_cmd = "uv python upgrade"
     if ($isAdmin) {
-        Write-Host "# uv - Skipping $uv_python_cmd as we are running as Administrator" -ForegroundColor Cyan
+        Write-Output "# uv - Skipping $uv_python_cmd as we are running as Administrator" -ForegroundColor Cyan
     } else {
-        Write-Host "# uv - Running $uv_python_cmd"
+        Write-Output "# uv - Running $uv_python_cmd"
         Invoke-Expression $cmd
-        Write-Host "# uv - Done running $uv_python_cmd" -ForegroundColor Green
+        Write-Output "# uv - Done running $uv_python_cmd" -ForegroundColor Green
     }
 }
 #endregion
 
 #region powershell resources
-Write-Host "# pwsh - Updating powershell resources"
+Write-Output "# pwsh - Updating powershell resources"
 
 # Normally Update-PSResource only would suffice
 # It will break however if there is a installed resource that has only a pre-release
@@ -108,15 +108,15 @@ $resourcesToUpdate = Get-InstalledPSResource -Scope CurrentUser -ErrorAction Sil
 if ($resourcesToUpdate) {
 
     if (-not $isAdmin) {
-        Write-Host "# pwsh - Running Update-PSResource -Scope CurrentUser"
+        Write-Output "# pwsh - Running Update-PSResource -Scope CurrentUser"
         Update-PSResource -Scope CurrentUser -Name $resourcesToUpdate.Name
     } else {
-        Write-Host "# pwsh - Running Update-PSResource"
+        Write-Output "# pwsh - Running Update-PSResource"
         Update-PSResource -Name $resourcesToUpdate.Name
     }
 }
 
-Write-Host "# pwsh - Cleanup of old powershell module & script versions"
+Write-Output "# pwsh - Cleanup of old powershell module & script versions"
 
 $installedPSResourcesGrouped = Get-InstalledPSResource -Scope CurrentUser -ErrorAction SilentlyContinue | Group-Object Name
 foreach ($group in $installedPSResourcesGrouped) {
@@ -124,7 +124,7 @@ foreach ($group in $installedPSResourcesGrouped) {
 
     # Skip the first (latest) version, uninstall the rest
     $sortedVersions[1..$sortedVersions.Count] | ForEach-Object {
-        Write-Host "Uninstalling $($_.Name) version $($_.Version)..."
+        Write-Output "Uninstalling $($_.Name) version $($_.Version)..."
         Uninstall-PSResource -Scope CurrentUser -Name $_.Name -Version $_.Version -Confirm:$false
     }
 }
@@ -132,9 +132,9 @@ foreach ($group in $installedPSResourcesGrouped) {
 Remove-Variable -Name "resourcesToUpdate"
 Remove-Variable -Name "installedPSResourcesGrouped"
 
-Write-Host "# pwsh - Done updating powershell resources" -ForegroundColor Green
+Write-Output "# pwsh - Done updating powershell resources" -ForegroundColor Green
 #endregion
 
-Write-Host "do-upgrade-all - All done"
+Write-Output "do-upgrade-all - All done"
 
 {{ end }}

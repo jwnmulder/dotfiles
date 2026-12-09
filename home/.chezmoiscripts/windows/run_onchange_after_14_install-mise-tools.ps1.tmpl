@@ -8,7 +8,7 @@ $ErrorActionPreference = "Stop"
 
 {{- if lookPath "mise" -}}
 
-Write-Host "Installing mise tools"
+Write-Output "Installing mise tools"
 mise install
 
 {{- end }}

@@ -9,7 +9,7 @@ $ErrorActionPreference = "Stop"
   (dig .profile list .packages.scoop) -}}
 
 {{ if and (gt (len $scoop_packages) 0) (not (lookPath "scoop")) -}}
-Write-Host "Installing scoop"
+Write-Output "Installing scoop"
 Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
 Invoke-RestMethod get.scoop.sh | Invoke-Expression
 {{ end }}

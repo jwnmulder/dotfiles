@@ -10,7 +10,7 @@ $ErrorActionPreference = "Stop"
   (dig "all" list .packages.python)
   (dig .profile list .packages.python) -}}
 
-Write-Host "Installing/updating python tools: {{ $python_tools | join " " }}"
+Write-Output "Installing/updating python tools: {{ $python_tools | join " " }}"
 
 {{ if eq .profile "work2" -}}
 # uv https://docs.astral.sh/uv/concepts/authentication/certificates/#system-certificates
@@ -18,7 +18,7 @@ $env:UV_SYSTEM_CERTS="1"
 {{- end }}
 
 {{ range $python_tools -}}
-  Write-Host Installing python tool '{{ . }}'
+  Write-Output "Installing python tool '{{ . }}'"
   uv tool install {{ . }} --force --managed-python
 {{ end }}
 
