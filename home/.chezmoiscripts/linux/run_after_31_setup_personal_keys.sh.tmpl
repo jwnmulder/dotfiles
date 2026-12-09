@@ -4,7 +4,12 @@
 set -euo pipefail
 
 SSH_TMP_DIR="$HOME/.ssh/.chezmoi-tmp"
-KNOWN_KEY_DATA=$(ssh-add -l 2>&1 || true && gpg --list-keys 2>&1 || true)
+KNOWN_SSH_KEY_FINGERPRINTS=$(ssh-add -l 2>&1 || true)
+KNOWN_GPG_KEY_IDS=$(gpg --list-keys 2>&1 || true)
+KNOWN_GOPASS_AGE_IDENTITIES=""
+if [[ -f "$HOME/.config/gopass/age/identities" ]]; then
+    KNOWN_GOPASS_AGE_IDENTITIES=$(cat "$HOME/.config/gopass/known-identities" 2>/dev/null || true)
+fi
 
 # Only run this script when a yubikey is present.
 # One way to detect this is via ssh-add -L as in my case there is an SSH key present on the Yubikey
@@ -15,17 +20,67 @@ LOGGED_WORK_TODO_ONCE="0"
 log_work_todo_once () {
   if [ "$LOGGED_WORK_TODO_ONCE" = "0" ]; then
 {{ if not $yubikey_present }}
-    echo "No yubikey present, skipping setup of GPG and SSH keys"
+    echo "No yubikey present, skipping setup of Yubikey backed keys (ssh, gpg, gopass, fnox, etc.)"
 {{ else }}
-    echo "Yubikey present, setting up GPG and SSH keys"
+    echo "Yubikey present, setting up Yubikey backed keys (ssh, gpg, gopass, fnox, etc.)"
 {{ end }}
     LOGGED_WORK_TODO_ONCE="1"
   fi
 }
 
+get_gopass_age_keyring_identities() {
+    GOPASS_AGE_KEYRING_IDENTITIES="${GOPASS_AGE_KEYRING_IDENTITIES:-$(gopass age identities 2>&1 || true)}"
+    echo "$GOPASS_AGE_KEYRING_IDENTITIES"
+}
+
+# gopass: Import Yubikey age identities into gopass
+GOPASS_IDENTITY_ADDED=0
+rm -f "$HOME/.config/gopass/known-identities"
+{{ if hasKey .age "yubikey_piv_1_name" }}
+if [[ $KNOWN_GOPASS_AGE_IDENTITIES != *"{{ .age.yubikey_piv_1_recipient }}"* ]]; then
+
+  # 'gopass age identities add' is not idempotent, so to be sure we dont add
+  # duplicates because ~/.config/gopass/known-identities is not in sync, a double just to be sure check
+  # age identity 1: Yubikey PIV slot 1
+  if [[ "$(get_gopass_age_keyring_identities)" != *"{{ .age.yubikey_piv_1_recipient }}"* ]]; then
+    log_work_todo_once
+    {{ if $yubikey_present }}
+      echo "Adding gopass age identity for Yubikey PIV slot 1: {{ .age.yubikey_piv_1_name }}"
+      AGE_KEY=$(age-plugin-yubikey --identity --slot 1 | grep AGE-PLUGIN-YUBIKEY)
+      gopass age identities add "$AGE_KEY" "{{ .age.yubikey_piv_1_recipient }}"
+      GOPASS_IDENTITY_ADDED=1
+    {{ end }}
+  fi
+fi
+{{ end }}
+
+
+# gopass: Import additional age identities
+{{ range .gopass.import_age_identities }}
+if [[ $KNOWN_GOPASS_AGE_IDENTITIES != *"{{ .recipient }}"* ]]; then
+
+  # 'gopass age identities add' is not idempotent, so to be sure we dont add
+  # duplicates because ~/.config/gopass/known-identities is not in sync, a double just to be sure check
+  if [[ "$(get_gopass_age_keyring_identities)" != *"{{ .recipient }}"* ]]; then
+    log_work_todo_once
+    {{ if $yubikey_present }}
+    echo "Adding gopass age identity located at: {{ .passwordstore_key }}"
+    AGE_KEY=$(gopass show {{ .passwordstore_key }} | grep AGE-SECRET-KEY)
+    gopass age identities add "$AGE_KEY" "{{ .recipient }}"
+    GOPASS_IDENTITY_ADDED=1
+    {{ end }}
+  fi
+fi
+{{ end }}
+
+# gopass: Update known-identities so that we dont require unlocking the vault with each chezmoi apply
+if [[ ! -f "$HOME/.config/gopass/known-identities" ]]; then
+  gopass age identities > "$HOME/.config/gopass/known-identities"
+fi
+
 # Import GPG keys
 {{ range .gpg.import_keys }}
-if [[ $KNOWN_KEY_DATA != *"{{ .key_id }}"* ]]; then
+if [[ $KNOWN_GPG_KEY_IDS != *"{{ .key_id }}"* ]]; then
   log_work_todo_once
   {{ if $yubikey_present }}
   echo "Importing gpg key with id: {{ .key_id }}"
@@ -34,6 +89,7 @@ if [[ $KNOWN_KEY_DATA != *"{{ .key_id }}"* ]]; then
 fi
 {{ end }}
 
+# Import SSH keys
 {{ $ssh_key_files := (get .profiles .profile).ssh_key_files }}
 {{ range $ssh_key_files }}
 
@@ -45,7 +101,7 @@ fi
 
     KEY_FINGERPRINT=$(ssh-keygen -E sha256 -l -f {{ .file }}.pub | awk '{print $2}' || echo "doesnotexistorsomethingwentwrong")
 
-    if [[ $KNOWN_KEY_DATA != *"$KEY_FINGERPRINT"* ]]; then
+    if [[ $KNOWN_SSH_KEY_FINGERPRINTS != *"$KEY_FINGERPRINT"* ]]; then
       log_work_todo_once
       {{ if $yubikey_present }}
       echo "Importing ssh key with ssh-add: {{ .file }}"
