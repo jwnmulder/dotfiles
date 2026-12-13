@@ -26,7 +26,7 @@ excludesFile = "~/.config/git/ignore"
 [includeIf "gitdir/i:~/.local/share/chezmoi/"]
     path = config-personal
 {{- if .is_wsl }}
-[includeIf "gitdir/i:/mnt/c/Users/{{ .wsl.win_username }}/.local/share/chezmoi/"]
+[includeIf "gitdir/i:{{ .wsl.win_home }}/.local/share/chezmoi/"]
     path = ./config-personal
 {{- end }}
 [includeIf "gitdir/i:~/data/personal/"]

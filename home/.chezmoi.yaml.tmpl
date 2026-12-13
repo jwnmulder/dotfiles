@@ -103,4 +103,5 @@ data:
 {{- if $is_wsl }}
   wsl:
     win_username: {{ includeTemplate "wsl_win_env" "USERNAME" }}
+    win_home: /mnt/c/Users/{{ includeTemplate "wsl_win_env" "USERNAME" }}
 {{- end }}

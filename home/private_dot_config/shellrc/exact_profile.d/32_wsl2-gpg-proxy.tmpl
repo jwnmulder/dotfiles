@@ -16,7 +16,7 @@ fi
 {{- $win_gpg_config_basepath := output $win_gpgconf_bin "--list-dirs" "socketdir" | trim }}
 
 # Needs to be /mnt/c/ for performance reasons, see https://github.com/BlackReloaded/wsl2-ssh-pageant/issues/24
-wsl2_ssh_pageant_bin="/mnt/c/Users/{{ .wsl.win_username }}/.local/bin/wsl2-ssh-pageant.exe"
+wsl2_ssh_pageant_bin="{{ .wsl.win_home }}/.local/bin/wsl2-ssh-pageant.exe"
 
 # escape characters so that C:\Users\${USER}\AppData\Local\gnupg becomes C\:/Users/${USER}/AppData/Local/gnupg
 win_gpg_config_basepath="{{ $win_gpg_config_basepath | replace "\\" "/" | replace ":" "\\:" }}"

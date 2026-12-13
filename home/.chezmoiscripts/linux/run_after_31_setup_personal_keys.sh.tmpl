@@ -114,8 +114,8 @@ fi
   {{ end }}
 
   {{ if and $win_username (has "store_in_dot_ssh_winhost" .actions) }}
-  echo "Writing /mnt/c/Users/{{ $win_username }}/.ssh/{{ . }}"
-  gopass show private_keys/ssh/{{ . }} > /mnt/c/Users/{{ $win_username }}/.ssh/{{ . }}
+  echo "Writing {{ .wsl.win_home }}/.ssh/{{ . }}"
+  gopass show private_keys/ssh/{{ . }} > {{ .wsl.win_home }}/.ssh/{{ . }}
   {{ end }}
 
 {{ end }}

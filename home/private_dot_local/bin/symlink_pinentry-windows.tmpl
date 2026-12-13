@@ -1,6 +1,6 @@
 {{- if eq .chezmoi.os "linux" -}}
-{{-   if stat (printf "/mnt/c/Users/%s/.local/bin/pfw.exe" .wsl.win_username) -}}
-/mnt/c/Users/{{ .wsl.win_username }}/.local/bin/pfw.exe
+{{-   if stat (joinPath .wsl.win_home ".local/bin/pfw.exe") -}}
+{{ .wsl.win_home }}/.local/bin/pfw.exe
 {{-   else if stat "/mnt/c/Program Files/Gpg4win/bin/pinentry.exe" -}}
 /mnt/c/Program Files/Gpg4win/bin/pinentry.exe
 {{-   else if stat "/mnt/c/Program Files (x86)/Gpg4win/bin/pinentry.exe" -}}
