@@ -4,10 +4,6 @@
   type: archive
   url: "https://github.com/starship/starship/releases/download/{{ .versions.starship }}/starship-x86_64-pc-windows-msvc.zip"
 
-# ".local/bin/wsl2-ssh-pageant.exe":
-#   type: file
-#   url: "https://github.com/BlackReloaded/wsl2-ssh-pageant/releases/download/{{ .versions.wsl2_ssh_pageant }}/wsl2-ssh-pageant.exe"
-
 "AppData/Local/Programs/pipeferry/pipeferry.exe":
   type: archive-file
   url: "https://github.com/masahide/pipeferry/releases/download/{{ .versions.pipeferry }}/pipeferry-windows-amd64.zip"
@@ -29,5 +25,8 @@
   type: archive-file
   url: "https://github.com/str4d/age-plugin-yubikey/releases/download/{{ .versions.age_plugin_yubikey }}/age-plugin-yubikey-{{ .versions.age_plugin_yubikey }}-x86_64-windows.zip"
   path: "age-plugin-yubikey/age-plugin-yubikey.exe"
-
+".local/bin/pfw.exe":
+  type: file
+  url: https://github.com/baliestri/pinentry-for-windows/releases/download/{{ .versions.pfw }}/pfw-windows-x86_64.exe
+  executable: true
 # {{ end }}

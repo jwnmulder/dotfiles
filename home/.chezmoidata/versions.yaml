@@ -1,25 +1,26 @@
 versions:
-  uv: "0.13.10"              # renovate: datasource=github-releases depName=astral-sh/uv
-  kubectl: v1.27.3          # renovate: datasource=github-releases depName=kubernetes/kubectl
-  kustomize: v5.8.3         # renovate: datasource=github-releases depName=kubernetes-sigs/kustomize
-  helm: v4.3.3              # renovate: datasource=github-releases depName=helm/helm
-  starship: v1.28.0         # renovate: datasource=github-releases depName=starship/starship
-  fzf: v0.75.0              # renovate: datasource=github-releases depName=junegunn/fzf
-  fd: v10.5.2               # renovate: datasource=github-releases depName=sharkdp/fd
-  trivy: v0.77.0            # renovate: datasource=github-releases depName=aquasecurity/trivy
-  age: v1.4.0               # renovate: datasource=github-releases depName=FiloSottile/age
-  wsl2_ssh_pageant: v1.4.0  # renovate: datasource=github-releases depName=BlackReloaded/wsl2-ssh-pageant
-  betterleaks: v1.10.1       # renovate: datasource=github-releases depName=betterleaks/betterleaks
-  trufflehog: v3.95.6      # renovate: datasource=github-releases depName=trufflesecurity/trufflehog
-  eza: v0.23.5              # renovate: datasource=github-releases depName=eza-community/eza
-  bat: v0.27.0              # renovate: datasource=github-releases depName=sharkdp/bat
-  dasel: v3.12.0             # renovate: datasource=github-releases depName=TomWright/dasel
+  uv: "0.13.10"               # renovate: datasource=github-releases depName=astral-sh/uv
+  kubectl: v1.27.3            # renovate: datasource=github-releases depName=kubernetes/kubectl
+  kustomize: v5.8.3           # renovate: datasource=github-releases depName=kubernetes-sigs/kustomize
+  helm: v4.3.3                # renovate: datasource=github-releases depName=helm/helm
+  starship: v1.28.0           # renovate: datasource=github-releases depName=starship/starship
+  fzf: v0.75.0                # renovate: datasource=github-releases depName=junegunn/fzf
+  fd: v10.5.2                 # renovate: datasource=github-releases depName=sharkdp/fd
+  trivy: v0.77.0              # renovate: datasource=github-releases depName=aquasecurity/trivy
+  age: v1.4.0                 # renovate: datasource=github-releases depName=FiloSottile/age
+  wsl2_ssh_pageant: v1.4.0    # renovate: datasource=github-releases depName=BlackReloaded/wsl2-ssh-pageant
+  betterleaks: v1.10.1        # renovate: datasource=github-releases depName=betterleaks/betterleaks
+  trufflehog: v3.95.6         # renovate: datasource=github-releases depName=trufflesecurity/trufflehog
+  eza: v0.23.5                # renovate: datasource=github-releases depName=eza-community/eza
+  bat: v0.27.0                # renovate: datasource=github-releases depName=sharkdp/bat
+  dasel: v3.12.0              # renovate: datasource=github-releases depName=TomWright/dasel
   mise: v2026.11.14           # renovate: datasource=github-releases depName=jdx/mise
-  usage: v7.4.0             # renovate: datasource=github-releases depName=jdx/usage
-  fnox: v1.52.0             # renovate: datasource=github-releases depName=jdx/fnox
-  multi_gitter: v0.64.0     # renovate: datasource=github-releases depName=lindell/multi-gitter
-  gopass: v1.17.8           # renovate: datasource=github-releases depName=gopasspw/gopass
-  bitwarden_cli: v2026.11.1  # renovate: datasource=github-releases depName=bitwarden/clients extractVersion=^cli-(?<version>v.*)$
-  rbw: 1.15.0               # renovate: datasource=github-releases depName=doy/rbw
+  usage: v7.4.0               # renovate: datasource=github-releases depName=jdx/usage
+  fnox: v1.52.0               # renovate: datasource=github-releases depName=jdx/fnox
+  multi_gitter: v0.64.0       # renovate: datasource=github-releases depName=lindell/multi-gitter
+  gopass: v1.17.8             # renovate: datasource=github-releases depName=gopasspw/gopass
+  bitwarden_cli: v2026.11.1   # renovate: datasource=github-releases depName=bitwarden/clients extractVersion=^cli-(?<version>v.*)$
+  rbw: 1.15.0                 # renovate: datasource=github-releases depName=doy/rbw
   age_plugin_yubikey: v0.6.0  # renovate: datasource=github-releases depName=str4d/age-plugin-yubikey
-  pipeferry: v0.3.0         # renovate: datasource=github-releases depName=masahide/pipeferry
+  pipeferry: v0.3.0           # renovate: datasource=github-releases depName=masahide/pipeferry
+  pfw: v2.2.1                 # renovate: datasource=github-releases depName=baliestri/pinentry-for-windows
