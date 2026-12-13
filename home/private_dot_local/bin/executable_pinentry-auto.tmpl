@@ -1,0 +1,19 @@
+{{- if eq .chezmoi.os "linux" -}}
+#!/usr/bin/env bash
+
+#
+# Automatically detect which pinentry to use based on OS and availability
+#
+set -euo pipefail
+
+# Default
+PINENTRY="pinentry"
+
+{{- if .is_wsl }}
+if command -v pinentry-windows > /dev/null; then
+PINENTRY=$(command -v pinentry-windows)
+fi
+{{- end }}
+
+exec "$PINENTRY" "$@"
+{{- end }}
