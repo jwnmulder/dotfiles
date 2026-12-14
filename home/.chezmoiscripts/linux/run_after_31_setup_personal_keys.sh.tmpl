@@ -35,7 +35,6 @@ get_gopass_age_keyring_identities() {
 
 # gopass: Import Yubikey age identities into gopass
 GOPASS_IDENTITY_ADDED=0
-rm -f "$HOME/.config/gopass/known-identities"
 {{ if hasKey .age "yubikey_piv_1_name" }}
 if [[ $KNOWN_GOPASS_AGE_IDENTITIES != *"{{ .age.yubikey_piv_1_recipient }}"* ]]; then
 
@@ -53,7 +52,6 @@ if [[ $KNOWN_GOPASS_AGE_IDENTITIES != *"{{ .age.yubikey_piv_1_recipient }}"* ]];
   fi
 fi
 {{ end }}
-
 
 # gopass: Import additional age identities
 {{ range .gopass.import_age_identities }}
@@ -74,8 +72,9 @@ fi
 {{ end }}
 
 # gopass: Update known-identities so that we dont require unlocking the vault with each chezmoi apply
-if [[ ! -f "$HOME/.config/gopass/known-identities" ]]; then
-  gopass age identities > "$HOME/.config/gopass/known-identities"
+if [[ "$GOPASS_IDENTITY_ADDED" == "1" || ! -f "$HOME/.config/gopass/known-identities" ]]; then
+    rm -f "$HOME/.config/gopass/known-identities"
+    gopass age identities > "$HOME/.config/gopass/known-identities"
 fi
 
 # Import GPG keys
