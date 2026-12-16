@@ -10,5 +10,13 @@ keyserver-options include-revoked
 {{   if (get . "gpg") -}}
 # default-key {{ .gpg.key_id }}
 # trusted-key {{ .gpg.key_id }}
-{{   end -}}
-{{ end -}}
+{{-   end }}
+
+{{   if .is_wsl -}}
+# Do not start the gpg-agent or the dirmngr if it has not yet been started and its service is required.
+# This option is mostly useful on machines where the connection to gpg-agent has been redirected to another machines.
+# If dirmngr is required on the remote machine, it may be started manually using gpgconf --launch dirmngr.
+no-autostart
+{{-   end }}
+
+{{- end }}
