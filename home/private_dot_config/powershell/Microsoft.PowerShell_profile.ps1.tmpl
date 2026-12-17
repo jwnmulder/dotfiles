@@ -2,21 +2,23 @@
 $XdgConfigHome = if ($env:XDG_CONFIG_HOME) { $env:XDG_CONFIG_HOME } else { [IO.Path]::Combine($HOME, ".config") }
 $XdgDataHome = if ($env:XDG_DATA_HOME) { $env:XDG_DATA_HOME } else { [IO.Path]::Combine($HOME, '.local', 'share') }
 
-
 # Prefer local module path; drop OneDrive Documents redirection (slow completion)
 $PSMajorVersion = $PSVersionTable.PSVersion.Major
 $ModuleHome = [IO.Path]::Combine($XdgDataHome, "powershell", "Modules")
 $ModuleMajorHome = [IO.Path]::Combine($XdgDataHome, "powershell", $PSMajorVersion, "Modules")
-$env:PSModulePath = @(
-  $ModuleMajorHome,
-  $ModuleHome,
-  ($env:PSModulePath -split [IO.Path]::PathSeparator |
+
+$FilteredPSModulePaths = $env:PSModulePath -split [IO.Path]::PathSeparator |
     Where-Object {
-      $_ -and
-      ($_ -ne $ModuleHome) -and
-      ($_ -notmatch '(?i)OneDrive.*Documents.*PowerShell.*Modules')
-    })
-) -join [IO.Path]::PathSeparator
+        $_ -and
+        $_ -ne $ModuleHome -and
+        $_ -ne $ModuleMajorHome -and
+        $_ -notmatch '(?i)OneDrive.*Documents.*PowerShell.*Modules'
+    }
+
+$env:PSModulePath = @(
+    $ModuleMajorHome
+    $ModuleHome
+) + $FilteredPSModulePaths -join [IO.Path]::PathSeparator
 
 # Only continue loading the rest of the profile in interactive mode
 function Test-IsInteractive {
