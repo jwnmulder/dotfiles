@@ -1,0 +1,19 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- .chezmoi.stdin | default "{}" | parseJsonc
+
+    | addValueAtPathJsonc "/git.autoStash"                         true
+
+    | addValueAtPathJsonc "/update.showReleaseNotes"               false
+    | addValueAtPathJsonc "/chat.disableAIFeatures"                true
+    | addValueAtPathJsonc "/powershell.promptToUpdatePowerShell"   false
+
+    | addValueAtPathJsonc "/editor.fontFamily"                     "CaskaydiaCove Nerd Font"
+    | addValueAtPathJsonc "/terminal.integrated.fontFamily"        "MesloLGS NF"
+    | addValueAtPathJsonc "/terminal.integrated.fontSize"          12
+
+    | addValueAtPathJsonc "/python.terminal.activateEnvironment"   false
+
+    | addValueAtPathJsonc "/mise.checkForNewMiseVersion"           false
+	| addValueAtPathJsonc "/mise.configureExtensionsAutomatically" false
+
+    | formatJsonc -}}

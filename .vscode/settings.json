@@ -13,6 +13,7 @@
         "dot_zshrc*": "shellscript",
         "dot_zprofile*": "shellscript",
         "*.json5": "jsonc",
+        "modify_*.json": "go-template",
         "**/private_dot_local/bin/*.tmpl": "shellscript"
     },
     "go-template.patterns": [

@@ -9,6 +9,7 @@ repos:
       - id: check-shebang-scripts-are-executable
         exclude: ".*\\.tmpl|executable_.*"
       - id: check-json
+        exclude: "modify_.*"
       - id: check-yaml
         files: .*\.(yaml|yml)$
       - id: detect-private-key
