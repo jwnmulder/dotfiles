@@ -1,14 +1,9 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/PowerShell/DSC/main/schemas/v3/bundled/config/document.vscode.json
-$schema: https://raw.githubusercontent.com/PowerShell/DSC/main/schemas/v3/bundled/config/document.json
+$schema: https://aka.ms/dsc/schemas/v3/bundled/config/document.json
 metadata:
   name: Windows Desktop Configuration (admin)
   # Microsoft.DSC:
   #   securityContext: elevated
-
-# TODO:
-# * print command after chezmoi apply if this file needs to be applied
-# * packages to install in elevated mode
-#     - Microsoft.PowerShell
 
 resources:
   - name: Assert os is Windows
@@ -22,13 +17,23 @@ resources:
             family: Windows
 
   - name: Enable Developer Mode
-    type: Microsoft.DSC/PowerShell
+    type: Microsoft.Windows.Developer/DeveloperMode
     properties:
-      resources:
-        - name: Enable Developer Mode
-          type: Microsoft.Windows.Developer/DeveloperMode
-          properties:
-            Ensure: Present
+      Ensure: Present
+
+  - name: Disable MMAgent Memory Compression
+    type: Microsoft.DSC.Transitional/PowerShellScript
+    properties:
+      getScript: |
+        $state = Get-MMAgent
+        return @{
+          MemoryCompression = $state.MemoryCompression
+        } | ConvertTo-Json -Compress
+      testScript: |
+        $state = Get-MMAgent
+        return ($state.MemoryCompression -eq $false)
+      setScript: |
+        Disable-MMAgent -MemoryCompression
 
   - name: Write dsc file marker
     type: Microsoft.DSC.Transitional/RunCommandOnSet
