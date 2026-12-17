@@ -4,7 +4,7 @@ versions:
   kustomize: v5.8.3           # renovate: datasource=github-releases depName=kubernetes-sigs/kustomize
   helm: v4.3.3                # renovate: datasource=github-releases depName=helm/helm
   starship: v1.28.0           # renovate: datasource=github-releases depName=starship/starship
-  fzf: v0.75.0                # renovate: datasource=github-releases depName=junegunn/fzf
+  fzf: v0.76.0                # renovate: datasource=github-releases depName=junegunn/fzf
   fd: v10.5.2                 # renovate: datasource=github-releases depName=sharkdp/fd
   trivy: v0.77.0              # renovate: datasource=github-releases depName=aquasecurity/trivy
   age: v1.4.0                 # renovate: datasource=github-releases depName=FiloSottile/age
