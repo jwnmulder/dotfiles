@@ -3,6 +3,6 @@
   (dig "all" list .packages.mise)
   (dig .profile list .packages.mise) -}}
 
-{{     range $mise_tools -}}
-{{ . }} = "latest"
-{{     end -}}
+{{ range $mise_tools -}}
+{{ printf "%q" . }} = "latest"
+{{ end -}}

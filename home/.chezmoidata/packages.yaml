@@ -71,3 +71,4 @@ packages:
     all:
       - pitchfork  # mise vscode plugin expects it
       - glab
+      - github:tekikaito/tmop
