@@ -42,7 +42,7 @@ repos:
         language: mise
         additional_dependencies:
           # renovate: datasource=github-releases depName=betterleaks/betterleaks
-          - betterleaks@1.10.1
+          - betterleaks@2.0.3
         pass_filenames: false
 
   - repo: local
