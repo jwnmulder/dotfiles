@@ -9,9 +9,10 @@ set -euo pipefail
 # Default
 PINENTRY="pinentry"
 
-{{- if .is_wsl }}
-if command -v pinentry-windows > /dev/null; then
-PINENTRY=$(command -v pinentry-windows)
+{{ if .is_wsl -}}
+if command -v pinentry-windows > /dev/null 2>&1; then
+    # Windows pinentry does not accept command-line arguments.
+    exec "$(command -v pinentry-windows)"
 fi
 {{- end }}
 
