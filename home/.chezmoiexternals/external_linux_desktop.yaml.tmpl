@@ -65,12 +65,6 @@
   path: "trufflehog"
   executable: true
 
-".local/bin/mise":
-  type: archive-file
-  url: 'https://github.com/jdx/mise/releases/download/{{ .versions.mise }}/mise-{{ .versions.mise }}-{{ .chezmoi.os }}-x64.tar.gz'
-  path: "mise/bin/mise"
-  executable: true
-
 ".local/bin/usage":
   type: archive-file
   url: 'https://github.com/jdx/usage/releases/download/{{ .versions.usage }}/usage-{{ .uname.machine }}-unknown-{{ .chezmoi.os }}-gnu.tar.gz'

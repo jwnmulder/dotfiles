@@ -103,3 +103,11 @@
   refreshPeriod: "168h"
 
 # {{ end }}
+
+# {{ if .features.mise }}
+".local/bin/mise":
+  type: archive-file
+  url: 'https://github.com/jdx/mise/releases/download/{{ .versions.mise }}/mise-{{ .versions.mise }}-{{ .chezmoi.os }}-x64.tar.gz'
+  path: "mise/bin/mise"
+  executable: true
+# {{ end }}

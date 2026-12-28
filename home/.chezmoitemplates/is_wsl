@@ -1,0 +1,5 @@
+  {{- $is_wsl := false -}}
+  {{- if and .chezmoi.kernel (hasKey .chezmoi.kernel "osrelease") -}}
+  {{-   $is_wsl = (.chezmoi.kernel.osrelease | lower | contains "microsoft") -}}
+  {{- end -}}
+  {{- $is_wsl -}}

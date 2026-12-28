@@ -31,21 +31,8 @@ config_info: |
   {{- $profile_key := coalesce (env "DATA_profile") (get . "profile") | default "" -}}
   {{- $name := "Jan-Willem Mulder" -}}
   {{- $email := "jwnmulder@gmail.com" -}}
-
-  {{- $is_wsl := false -}}
-  {{- if and .chezmoi.kernel (hasKey .chezmoi.kernel "osrelease") -}}
-  {{-   $is_wsl = (.chezmoi.kernel.osrelease | lower | contains "microsoft") -}}
-  {{- end -}}
-
+  {{- $is_wsl := includeTemplate "is_wsl" . | eq "true" -}}
   {{- $is_desktop := or ($is_wsl) (eq .chezmoi.os "windows") (eq (env "IS_DESKTOP") "true") -}}
-
-  {{- if or (env "CODESPACES") (env "GITPOD_WORKSPACE_ID") -}}
-  {{-   $ephemeral = true -}}
-  {{-   $profile_key = "personal" -}}
-  {{-   $is_desktop = true -}}
-  {{-   $name = coalesce (env "GITPOD_GIT_USER_NAME") $name -}}
-  {{-   $email = coalesce (env "GITPOD_GIT_USER_EMAIL") $email -}}
-  {{- end -}}
 
   {{- $is_server := not $is_desktop -}}
   {{- range $i := until 5 -}}
@@ -63,6 +50,17 @@ config_info: |
   {{- $personal_device := eq $profile_key "personal" -}}
   {{- $work_device := ne $profile_key "personal" -}}
   {{- $can_elevate := or ($is_wsl) (eq $profile_key "personal") (eq $profile_key "work1") -}}
+
+  {{- $features := dict
+      "mise" (and (eq .chezmoi.os "linux") .is_desktop)
+  -}}
+  {{- range $name, $default := $features }}
+    {{- if and $interactive (not $default) }}
+      {{- $_ := set $features $name (
+        promptBoolOnce $ (printf "features.%s" $name) (printf "Enable feature: %s" $name) false
+      ) }}
+    {{- end }}
+  {{- end }}
 
   {{- $hook_extension := (eq .chezmoi.os "windows") | ternary  "cmd" "sh" -}}
   {{- $use_encrypted_data := or (and $interactive (not $ephemeral) (not $is_server))  (eq (env "USE_ENCRYPTED_DATA") "true") -}}
@@ -105,3 +103,7 @@ data:
     win_username: {{ includeTemplate "wsl_win_env" "USERNAME" }}
     win_home: /mnt/c/Users/{{ includeTemplate "wsl_win_env" "USERNAME" }}
 {{- end }}
+  features:
+  {{- range $name, $value := $features }}
+    {{ $name }}: {{ $value }}
+  {{- end }}
