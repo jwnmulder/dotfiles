@@ -153,6 +153,7 @@ jobs:
               /usr/local/bin/chezmoi data --source $PWD
 
               echo "Running chezmoi apply externals only"
+              mkdir -p /root/.local/bin
               /usr/local/bin/chezmoi apply --include=externals --source $PWD
 
               ls -la  /root/.local/bin
