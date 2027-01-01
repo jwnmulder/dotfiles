@@ -53,6 +53,7 @@ config_info: |
 
   {{- $features := dict
       "mise" (and (eq .chezmoi.os "linux") .is_desktop)
+      "interactive" $interactive
   -}}
   {{- range $name, $default := $features }}
     {{- if and $interactive (not $default) }}
