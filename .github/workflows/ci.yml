@@ -146,8 +146,14 @@ jobs:
               curl -fsLS get.chezmoi.io -o install.sh
               sh install.sh -b /usr/local/bin
 
-              echo "Running chezmoi init --apply"
-              /usr/local/bin/chezmoi init --apply --source $PWD
+              echo "Running chezmoi init"
+              /usr/local/bin/chezmoi init --source $PWD
+
+              echo "Running chezmoi data"
+              /usr/local/bin/chezmoi data --source $PWD
+
+              echo "Running chezmoi apply"
+              /usr/local/bin/chezmoi apply --source $PWD
 
               echo "Running chezmoi managed"
               /usr/local/bin/chezmoi managed --source $PWD
