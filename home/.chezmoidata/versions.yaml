@@ -15,7 +15,7 @@ versions:
   bat: v0.27.0                # renovate: datasource=github-releases depName=sharkdp/bat
   dasel: v3.12.1              # renovate: datasource=github-releases depName=TomWright/dasel
   mise: v2026.11.14           # renovate: datasource=github-releases depName=jdx/mise
-  usage: v7.4.0               # renovate: datasource=github-releases depName=jdx/usage
+  usage: v8.0.0               # renovate: datasource=github-releases depName=jdx/usage
   fnox: v1.55.0               # renovate: datasource=github-releases depName=jdx/fnox
   multi_gitter: v0.64.0       # renovate: datasource=github-releases depName=lindell/multi-gitter
   gopass: v1.18.3             # renovate: datasource=github-releases depName=gopasspw/gopass
