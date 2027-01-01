@@ -51,11 +51,8 @@ config_info: |
   {{- $work_device := ne $profile_key "personal" -}}
   {{- $can_elevate := or ($is_wsl) (eq $profile_key "personal") (eq $profile_key "work1") -}}
 
-  {{- $features_before := dict
-      "mise" (and (eq .chezmoi.os "linux") .is_server)
-  -}}
   {{- $features := dict
-      "mise" (and (eq .chezmoi.os "linux") .is_desktop)
+      "mise" (and (eq .chezmoi.os "linux") $is_desktop)
   -}}
   {{- range $name, $default := $features }}
     {{- if and $interactive (not $default) }}
@@ -97,8 +94,6 @@ data:
   is_server: {{ $is_server }}
   is_desktop: {{ $is_desktop  }}
   can_elevate: {{ $can_elevate }}
-  test_interactive: {{ $interactive }}
-  test_features_before: {{ $features_before }}
 {{- if eq .chezmoi.os "linux" }}
   uname:
     machine: '{{ output "uname" "-m" | trim }}'
