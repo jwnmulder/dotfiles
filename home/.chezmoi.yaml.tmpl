@@ -52,7 +52,7 @@ config_info: |
   {{- $can_elevate := or ($is_wsl) (eq $profile_key "personal") (eq $profile_key "work1") -}}
 
   {{- $features := dict
-      "mise" (and (eq .chezmoi.os "linux") .is_desktop)
+      "mise" (and (eq .chezmoi.os "linux") $is_desktop)
   -}}
   {{- range $name, $default := $features }}
     {{- if and $interactive (not $default) }}
