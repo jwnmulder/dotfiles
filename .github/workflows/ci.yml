@@ -152,6 +152,12 @@ jobs:
               echo "Running chezmoi data"
               /usr/local/bin/chezmoi data --source $PWD
 
+              echo "Running chezmoi apply externals only"
+              /usr/local/bin/chezmoi apply --include=externals --source $PWD
+
+              ls -la  /root/.local/bin
+              /root/.local/bin/mise --version
+
               echo "Running chezmoi apply"
               /usr/local/bin/chezmoi apply --source $PWD
 
